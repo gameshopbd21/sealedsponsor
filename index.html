@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SealedSponsor — Private Contract Agent for Creators</title>
+<meta name="description" content="Review sponsorship contracts, invoices and brand deals without exposing private terms. Local-first redaction, risk flags and a share-safe summary.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">S</span><div><strong>SealedSponsor</strong><small>Private contract agent for creators</small></div></div>
+  <nav><a href="#tool">Try it</a><a href="#how">How it works</a><a href="#traction">Traction</a></nav>
+  <span class="pill" id="t3Status">Terminal 3: not connected</span>
+</header>
+
+<main>
+<section class="hero">
+  <p class="eyebrow">Terminal 3 Build+Scale Agent Micro Grant entry</p>
+  <h1>Ask an agent about your brand deal.<br><em>Without showing it your deal.</em></h1>
+  <p class="lede">Creators paste sponsorship contracts, invoices and rate cards. SealedSponsor redacts identities and money locally, flags risky clauses, and produces a summary that is safe to share with a manager, editor or fellow creator.</p>
+  <div class="cta"><a class="btn" href="#tool">Review a contract</a><button class="btn ghost" id="sampleBtn" type="button">Load sample deal</button></div>
+  <ul class="proof">
+    <li><strong id="statReviews">0</strong><span>reviews on this device</span></li>
+    <li><strong id="statRedactions">0</strong><span>private items sealed</span></li>
+    <li><strong id="statFlags">0</strong><span>risk flags raised</span></li>
+  </ul>
+</section>
+
+<section id="tool" class="grid">
+  <div class="card">
+    <h2>1 · Paste the private document</h2>
+    <p class="hint">Nothing leaves this browser in the local demo. In production, the sealed payload is processed through a Terminal 3 DID-authenticated agent.</p>
+    <textarea id="input" rows="16" placeholder="Paste a sponsorship contract, invoice, or brand email here…"></textarea>
+    <div class="row">
+      <button class="btn" id="analyzeBtn" type="button">Seal &amp; review</button>
+      <button class="btn ghost" id="clearBtn" type="button">Clear</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>2 · Share-safe result</h2>
+    <div id="score" class="score">—</div>
+    <div id="flags" class="flags"><p class="hint">Your risk flags will appear here.</p></div>
+    <h3>Redacted summary</h3>
+    <pre id="output">Run a review to generate a summary you can safely share.</pre>
+    <div class="row">
+      <button class="btn ghost" id="copyBtn" type="button">Copy summary</button>
+      <button class="btn ghost" id="downloadBtn" type="button">Download .txt</button>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="steps">
+  <article><span>01</span><h3>Seal first</h3><p>Emails, phone numbers, wallet addresses, account numbers and exact money amounts are replaced before any agent step.</p></article>
+  <article><span>02</span><h3>Flag the traps</h3><p>Perpetual usage rights, exclusivity, unlimited revisions, late payment, kill fees and one-sided termination are scored.</p></article>
+  <article><span>03</span><h3>Share safely</h3><p>You get a clean brief for your team — the private terms stay sealed behind your Terminal 3 identity.</p></article>
+</section>
+
+<section id="traction" class="card wide">
+  <h2>Traction dashboard (proof for judges)</h2>
+  <p class="hint">Local demo analytics. Production replaces this with Terminal 3 credits consumed across unique DIDs plus this dashboard.</p>
+  <div id="analytics" class="analytics"></div>
+</section>
+</main>
+<footer>Built by GameShop BD · Local-first demo · No document is uploaded by this page.</footer>
+<script src="src/analyze.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
